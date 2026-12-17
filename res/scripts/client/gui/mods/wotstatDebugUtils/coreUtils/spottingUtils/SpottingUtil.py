@@ -137,6 +137,8 @@ class SpottingUtil(object):
       matrix = Matrix(vehicle.matrix) # type: Matrix
 
       spotBbox, hullBbox = getVehicleVisibilityBbox(vehicle)
+      if hullBbox is None:
+        continue
       maskPoints, spotPoints = getMaskSpotPoints(vehicle, spotBbox, hullBbox)
       
       if self.showBBoxes.isChecked:
@@ -189,7 +191,6 @@ class SpottingUtil(object):
         self.ownMaskRays.isChecked or self.ownSpotRays.isChecked or \
         self.allyMaskRays.isChecked or self.allySpotRays.isChecked:
 
-        maskPoints, spotPoints = getMaskSpotPoints(vehicle, spotBbox, hullBbox)
         vehiclePoints[vehicle] = {
           'mask': maskPoints,
           'spot': spotPoints,
@@ -218,10 +219,10 @@ class SpottingUtil(object):
       groups = []
 
       if self.allySpotRays.isChecked: groups.append((allyVehicles, enemyVehicles))
-      elif self.ownSpotRays.isChecked: groups.append(([ownVehicle], enemyVehicles))
+      elif self.ownSpotRays.isChecked and ownVehicle in vehiclePoints: groups.append(([ownVehicle], enemyVehicles))
 
       if self.allyMaskRays.isChecked: groups.append((enemyVehicles, allyVehicles))
-      elif self.ownMaskRays.isChecked: groups.append((enemyVehicles, [ownVehicle]))
+      elif self.ownMaskRays.isChecked and ownVehicle in vehiclePoints: groups.append((enemyVehicles, [ownVehicle]))
 
 
       directOnly = not self.nonDirectRays.isChecked

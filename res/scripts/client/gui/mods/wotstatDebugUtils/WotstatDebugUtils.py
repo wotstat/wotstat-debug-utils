@@ -21,6 +21,7 @@ from .coreUtils.replaysUtils import ReplaysUtils
 from .coreUtils.freeCamera import FreeCameraUtils
 from .coreUtils.shootingUtils import ShootingUtils
 from .coreUtils.spottingUtils import SpottingUtils
+from .coreUtils.markersUtils import MarkersUtils
 
 DEBUG_MODE = '{{DEBUG_MODE}}'
 VERSION = '{{VERSION}}'
@@ -31,6 +32,7 @@ markerCtrl = MarkerPositionController() # type: MarkerPositionController
 class WotstatDebugUtils(object):
   
   def __init__(self):
+    self.utils = []
     logger.info("Starting WotstatDebugUtils v%s" % VERSION)
     logger.setup([
       SimpleLoggerBackend(prefix="[MOD_WOTSTAT_DEBUG_UTILS]", minLevel="INFO" if not DEBUG_MODE else "DEBUG"),
@@ -49,6 +51,7 @@ class WotstatDebugUtils(object):
       MainUtils(),
       ShootingUtils(),
       SpottingUtils(),
+      MarkersUtils(),
       ReplaysUtils(),
       FreeCameraUtils()
     ]
@@ -57,6 +60,9 @@ class WotstatDebugUtils(object):
     logger.info("Stopping WotstatDebugUtils")
     g_eventBus.removeListener(events.AppLifeCycleEvent.INITIALIZED, self.onAppInitialized, EVENT_BUS_SCOPE.GLOBAL)
     InputHandler.g_instance.onKeyUp -= self.__handleKeyUpEvent
+    for util in self.utils:
+      if hasattr(util, 'dispose'):
+        util.dispose()
     
   def __handleKeyUpEvent(self, event):
     # type: (BigWorld.KeyEvent) -> None

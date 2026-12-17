@@ -11,7 +11,7 @@ from .NumberInputLine import NumberInputLine
 from typing import Callable
 
 class Panel(ViewModel):
-  def __init__(self, name, properties=2, commands=0):
+  def __init__(self, name, properties=3, commands=0):
     # type: (str, int, int) -> None
     self.defaultName = name
     super(Panel, self).__init__(properties=properties, commands=commands)

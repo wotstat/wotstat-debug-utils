@@ -112,6 +112,9 @@ The mod window is divided into several sections.
 
 ![Spotting rays example](.github/assets/spot-rays.png)
 
+### Markers
+In a training battle, enable `Synchronize markers` on both teams. Mark a location with a left or right click on the minimap, the radial menu, or the `T` key. Opponents with synchronization enabled will see the marker in the game world and on the minimap.
+
 ### Replays utils
 - `Extend slow down` — adds slowdown steps of `1/32`, `1/64`, and `1/128` of real speed.
 - `Pause on OWN shot` — automatically pauses the replay when your tank fires.

@@ -55,6 +55,9 @@ EN = {
   'spottingUtils.showNonDirect': 'Show non direct',
 
 
+  'section.markersUtils': 'Markers',
+  'markersUtils.sync': 'Synchronize markers',
+
   'section.replaysUtils': 'Replays utils',
   'replaysUtils.extendSlowDown': 'Extend slow down',
   'replaysUtils.pauseOnOwnShot': 'Pause on OWN shot',
@@ -118,6 +121,9 @@ RU = {
   'spottingUtils.minDistanceText': 'Текст мин. дистанции',
   'spottingUtils.nearestOnly': 'Только кратчайшие лучи',
   'spottingUtils.showNonDirect': 'Отображать непрямые',
+
+  'section.markersUtils': 'Маркеры',
+  'markersUtils.sync': 'Синхронизировать маркеры',
 
   'section.replaysUtils': 'Реплеи',
   'replaysUtils.extendSlowDown': 'Расширенное замедление',
